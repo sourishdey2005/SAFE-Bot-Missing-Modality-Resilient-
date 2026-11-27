@@ -27,9 +27,11 @@
 ## Core Contributions
 
 1. **Modality-Dropout Cross-Modal Distillation (MD-CMKD):**
-   During training, stochastic hardware sensor failures are simulated by masking either the thoracic/chest stream ($p = 0.25$) or the peripheral wrist stream ($p = 0.25$). A joint cross-entropy and cosine latent-alignment objective forces degraded-sensor representations $\hat{z}_{\mathrm{drop}}$ to align with full-telemetry representations $z_{\mathrm{full}}$:
+   During training, stochastic hardware sensor failures are simulated by masking either the thoracic/chest stream ($p = 0.25$) or the peripheral wrist stream ($p = 0.25$). A joint cross-entropy and cosine latent-alignment objective forces degraded-sensor representations $\hat{z}_{drop}$ to align with full-telemetry representations $z_{full}$:
 
-   $$\mathcal{L}_{\mathrm{total}} = 0.5\,\mathcal{L}_{\mathrm{CE}}(y, \hat{y}_{\mathrm{full}}) + 0.5\,\mathcal{L}_{\mathrm{CE}}(y, \hat{y}_{\mathrm{drop}}) + \lambda_{\mathrm{KD}}\left(1 - \cos\left(\hat{z}_{\mathrm{drop}}, \operatorname{sg}(z_{\mathrm{full}})\right)\right)$$
+   ```math
+   \mathcal{L}_{total} = 0.5 \mathcal{L}_{CE}(y, \hat{y}_{full}) + 0.5 \mathcal{L}_{CE}(y, \hat{y}_{drop}) + \lambda_{KD} \left(1 - \cos\left(\hat{z}_{drop}, \operatorname{sg}(z_{full})\right)\right)
+   ```
 
    This yields **+9.44%** and **+10.04%** accuracy recovery on WESAD under wrist and chest disconnection, respectively.
 
