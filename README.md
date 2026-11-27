@@ -20,19 +20,21 @@
    - [Split Conformal Calibration & Robotic Triage Policy](#split-conformal-calibration--robotic-triage-policy)
    - [Quantitative Explainability & Edge Latency](#quantitative-explainability--edge-latency)
 6. [Installation & Reproduction](#installation--reproduction)
-7. [Citation](#citation)
+7. [Dataset Acknowledgments](#dataset-acknowledgments)
 
 ---
 
 ## Core Contributions
 
 1. **Modality-Dropout Cross-Modal Distillation (MD-CMKD):**
-   During training, stochastic hardware sensor failures are simulated by masking either the thoracic/chest stream ($p = 0.25$) or the peripheral wrist stream ($p = 0.25$). A joint cross-entropy and cosine latent-alignment objective forces degraded-sensor representations $\hat{z}_{\text{drop}}$ to align with full-telemetry representations $z_{\text{full}}$:
-   $$\mathcal{L}_{\text{total}} = 0.5\,\mathcal{L}_{\text{CE}}(y, \hat{y}_{\text{full}}) + 0.5\,\mathcal{L}_{\text{CE}}(y, \hat{y}_{\text{drop}}) + \lambda_{\text{KD}}\left(1 - \cos\left(\hat{z}_{\text{drop}}, \operatorname{sg}(z_{\text{full}})\right)\right)$$
+   During training, stochastic hardware sensor failures are simulated by masking either the thoracic/chest stream ($p = 0.25$) or the peripheral wrist stream ($p = 0.25$). A joint cross-entropy and cosine latent-alignment objective forces degraded-sensor representations $\hat{z}_{\mathrm{drop}}$ to align with full-telemetry representations $z_{\mathrm{full}}$:
+
+   $$\mathcal{L}_{\mathrm{total}} = 0.5\,\mathcal{L}_{\mathrm{CE}}(y, \hat{y}_{\mathrm{full}}) + 0.5\,\mathcal{L}_{\mathrm{CE}}(y, \hat{y}_{\mathrm{drop}}) + \lambda_{\mathrm{KD}}\left(1 - \cos\left(\hat{z}_{\mathrm{drop}}, \operatorname{sg}(z_{\mathrm{full}})\right)\right)$$
+
    This yields **+9.44%** and **+10.04%** accuracy recovery on WESAD under wrist and chest disconnection, respectively.
 
 2. **Split Conformal Uncertainty & Active Robotic Triage Policy:**
-   Replaces uncalibrated softmax scores with distribution-free conformal prediction sets $\mathcal{C}(x)$ guaranteeing $P(Y_{\text{test}} \in \mathcal{C}(X_{\text{test}})) \ge 1 - \alpha$. When $\vert{}\mathcal{C}(x)\vert{} = 1$, the robot executes autonomous monitoring or intervention; when $\vert{}\mathcal{C}(x)\vert{} > 1$, the robot recognizes clinical ambiguity and triggers an active patient verification inquiry.
+   Replaces uncalibrated softmax scores with distribution-free conformal prediction sets $\mathcal{C}(x)$ guaranteeing $P(Y_{\mathrm{test}} \in \mathcal{C}(X_{\mathrm{test}})) \ge 1 - \alpha$. When $\vert{}\mathcal{C}(x)\vert{} = 1$, the robot executes autonomous monitoring or intervention; when $\vert{}\mathcal{C}(x)\vert{} > 1$, the robot recognizes clinical ambiguity and triggers an active patient verification inquiry.
 
 3. **Causal Explainability & Counterfactual Biomarker Guidance:**
    Combines multi-channel Integrated Gradients across raw physiological waveforms with standardized IQR biomarker deviation profiles, verified via perturbation-based Insertion and Deletion Area Under the Curve (AUC) faithfulness audits.
@@ -99,7 +101,7 @@ To prevent data leakage caused by overlapping windows from the same individual a
 
 2. **BIDMC PPG and Respiration Dataset (PhysioNet ICU Cohort):**
 * **Cohort:** 53 critically ill adult ICU patients (2,438 synchronized 30-second windows, 10-second stride).
-* **Modalities:** Lead-II chest ECG + thoracic impedance RESP + peripheral PPG + 18 morphology biomarkers (strictly excluding target bedside numerics `HR`, `RR`, and $\text{SpO}_2$ from model inputs).
+* **Modalities:** Lead-II chest ECG + thoracic impedance RESP + peripheral PPG + 18 morphology biomarkers (strictly excluding target bedside numerics `HR`, `RR`, and $\mathrm{SpO}_2$ from model inputs).
 * **Classes:** `Stable Normal`, `Moderate Deviation`, and `Critical Distress`.
 
 
@@ -132,7 +134,7 @@ To prevent data leakage caused by overlapping windows from the same individual a
 
 ### Split Conformal Calibration & Robotic Triage Policy
 
-| Cohort | Miscoverage ($\alpha$) | Nominal Coverage (%) | Empirical Coverage (%) | Avg Set Size $\|\mathcal{C}(x)$ | Autonomous Singleton (%) | Active Robot Inquiry (%) |
+| Cohort | Miscoverage ($\alpha$) | Nominal Coverage (%) | Empirical Coverage (%) | Avg Set Size $\lvert\mathcal{C}(x)\rvert$ | Autonomous Singleton (%) | Active Robot Inquiry (%) |
 | --- | --- | --- | --- | --- | --- | --- |
 | **WESAD** | 0.01 | 99.0 | 99.44 | 2.608 | 5.86 | 94.14 |
 | **WESAD** | **0.05** | **95.0** | **96.75** | **1.144** | **86.25** | **13.75** |
@@ -171,9 +173,9 @@ pip install torch numpy pandas scipy scikit-learn matplotlib seaborn
 
 ---
 
-
-
-### Dataset Acknowledgments
+## Dataset Acknowledgments
 
 * **WESAD:** P. Schmidt, A. Reiss, R. Duerichen, C. Marberger, and K. Van Laerhoven, *"Introducing WESAD, a Multimodal Dataset for Wearable Stress and Affect Detection,"* in Proc. ACM ICMI, 2018, pp. 400–408.
 * **BIDMC:** M. A. Pimentel et al., *"Toward a Robust Estimation of Respiratory Rate From Pulse Oximeters,"* IEEE Transactions on Biomedical Engineering, vol. 64, no. 8, pp. 1914–1923, 2017.
+
+```
