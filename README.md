@@ -180,4 +180,3 @@ pip install torch numpy pandas scipy scikit-learn matplotlib seaborn
 * **WESAD:** P. Schmidt, A. Reiss, R. Duerichen, C. Marberger, and K. Van Laerhoven, *"Introducing WESAD, a Multimodal Dataset for Wearable Stress and Affect Detection,"* in Proc. ACM ICMI, 2018, pp. 400–408.
 * **BIDMC:** M. A. Pimentel et al., *"Toward a Robust Estimation of Respiratory Rate From Pulse Oximeters,"* IEEE Transactions on Biomedical Engineering, vol. 64, no. 8, pp. 1914–1923, 2017.
 
-```
