@@ -171,25 +171,9 @@ pip install torch numpy pandas scipy scikit-learn matplotlib seaborn
 
 ---
 
-## Citation
 
-If you use this codebase, experimental protocol, or architecture in your research, please cite:
-
-```bibtex
-@article{dey2026safebot,
-  title={SAFE-Bot: A Missing-Modality Resilient and Conformal-Calibrated Multimodal Framework with Counterfactual Explainability for Autonomous Healthcare Assistant Robots},
-  author={Dey, Sourish},
-  year={2026},
-  note={Code and reproducible benchmarks available at [https://github.com/sourishdey2005/SAFE-Bot](https://github.com/sourishdey2005/SAFE-Bot)}
-}
-
-```
 
 ### Dataset Acknowledgments
 
 * **WESAD:** P. Schmidt, A. Reiss, R. Duerichen, C. Marberger, and K. Van Laerhoven, *"Introducing WESAD, a Multimodal Dataset for Wearable Stress and Affect Detection,"* in Proc. ACM ICMI, 2018, pp. 400–408.
 * **BIDMC:** M. A. Pimentel et al., *"Toward a Robust Estimation of Respiratory Rate From Pulse Oximeters,"* IEEE Transactions on Biomedical Engineering, vol. 64, no. 8, pp. 1914–1923, 2017.
-
-```
-
-```
