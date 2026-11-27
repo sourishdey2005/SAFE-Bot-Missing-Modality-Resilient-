@@ -29,9 +29,9 @@
 1. **Modality-Dropout Cross-Modal Distillation (MD-CMKD):**
    During training, stochastic hardware sensor failures are simulated by masking either the thoracic/chest stream ($p = 0.25$) or the peripheral wrist stream ($p = 0.25$). A joint cross-entropy and cosine latent-alignment objective forces degraded-sensor representations $\hat{z}$<sub>drop</sub> to align with full-telemetry representations $z$<sub>full</sub>:
 
-   $$
-   \mathcal{L}_{\text{total}} = 0.5\,\mathcal{L}_{\text{CE}}(y, \hat{y}_{\text{full}}) + 0.5\,\mathcal{L}_{\text{CE}}(y, \hat{y}_{\text{drop}}) + \lambda_{\text{KD}}\left(1 - \cos\left(\hat{z}_{\text{drop}}, \mathrm{sg}(z_{\text{full}})\right)\right)
-   $$
+  $$
+L_{total} = 0.5 L_{CE}(y, \hat{y}_{full}) + 0.5 L_{CE}(y, \hat{y}_{drop}) + \lambda_{KD}\big(1 - \cos(\hat{z}_{drop}, \text{sg}(z_{full}))\big)
+$$
 
    This yields **+9.44%** and **+10.04%** accuracy recovery on WESAD under wrist and chest disconnection, respectively.
 
