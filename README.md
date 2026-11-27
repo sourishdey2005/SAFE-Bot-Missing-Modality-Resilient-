@@ -9,6 +9,19 @@
 
 ---
 
+
+
+<img width="4761" height="2811" alt="fig2_safebot_journal_results" src="https://github.com/user-attachments/assets/c3053bce-02f2-4041-9eee-9f93221d6c03" />
+<img width="3900" height="2061" alt="fig1_multimodal_signal_cohort" src="https://github.com/user-attachments/assets/3617310a-558d-4c29-82d0-625a9abbd045" />
+<img width="3861" height="2661" alt="fig4_bidmc_clinical_validation" src="https://github.com/user-attachments/assets/ef345d54-3533-4f59-b165-0bb0d417393f" />
+<img width="3280" height="2221" alt="Fig_A09_XAI_Saliency_Faithfulness" src="https://github.com/user-attachments/assets/82af7d51-06b1-497f-ad0a-1c739fccb3ce" />
+<img width="3274" height="2221" alt="Fig_A08_Latent_Manifold_Alignment" src="https://github.com/user-attachments/assets/eac2cd6e-f6ff-464b-9944-99013ed977e1" />
+<img width="3265" height="2221" alt="Fig_A06_MDCMKD_Ablation_Retention" src="https://github.com/user-attachments/assets/3dbd51d7-0709-4c71-a745-0dc5dd24d2d2" />
+<img width="3284" height="2221" alt="Fig_A02_Biomarker_Distributions" src="https://github.com/user-attachments/assets/bdb5bba3-d5e3-4c04-bd66-13cd969f9b35" />
+<img width="3273" height="2221" alt="Fig_A01_Waveform_Spectral_Analysis" src="https://github.com/user-attachments/assets/8b5c4f04-9e7c-426f-817f-4892a497c9ff" />
+
+
+
 ## Table of Contents
 1. [Core Contributions](#core-contributions)
 2. [System Architecture](#system-architecture)
