@@ -1,4 +1,3 @@
-```markdown
 # SAFE-Bot: Missing-Modality Resilient and Conformal-Calibrated Multimodal Healthcare Assistant Framework
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C.svg?style=flat&logo=pytorch)](https://pytorch.org/)
